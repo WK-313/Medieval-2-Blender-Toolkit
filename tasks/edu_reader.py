@@ -145,7 +145,9 @@ def eduEntries(cleaned, eop_file=''):
 def eduReader(mod_folder, eop_directory=''):
     try:
         lines = readModLines(dataPath(mod_folder, 'descr_sm_factions.txt'), 'utf-8')
-        available_factions_list = [re.sub(";.*", " ", line).lower().rstrip().split()[1] for line in lines if line[:7].lower() == 'faction']
+        # "faction england, shadowing colovia" - the comma before shadowing /
+        # spawned_on_event is not part of the name
+        available_factions_list = [re.split(r'[\s,]+', re.sub(";.*", " ", line).lower().strip())[1] for line in lines if line[:7].lower() == 'faction']
     except FileNotFoundError as error:
         return('No descr_sm_factions.txt found in the specified directory.\n%s' % error)
     try:
